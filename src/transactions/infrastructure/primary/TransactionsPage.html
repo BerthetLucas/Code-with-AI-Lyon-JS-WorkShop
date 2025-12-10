@@ -1,0 +1,64 @@
+<div class="transactions-page" data-selector="transactions-page">
+  <header class="page-header">
+    <h1 class="page-title" data-selector="page-title">Transactions</h1>
+  </header>
+
+  <section class="accounts-section">
+    <h2 class="section-title">Mes comptes</h2>
+    <div class="accounts-container">
+      <div
+        v-for="account in accounts"
+        :key="account.type"
+        class="account-card"
+        :class="`account-card--${account.type}`"
+        :data-selector="`account-${account.type}`"
+      >
+        <div class="account-type">
+          {{ account.type === 'courant' ? 'Compte courant' : 'Compte épargne' }}
+        </div>
+        <div class="account-balance-label">Solde</div>
+        <div class="account-balance">{{ account.balance.toLocaleString('fr-FR') }}€</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="transactions-section">
+    <div class="transactions-header">
+      <h2 class="section-title">Transactions récentes</h2>
+      <button class="btn-add-transfer" @click="handleNewTransfer" data-selector="btn-new-transfer">
+        + Nouveau virement
+      </button>
+    </div>
+
+    <div class="transactions-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Description</th>
+            <th>Identifiant</th>
+            <th>Type</th>
+            <th>Compte</th>
+            <th>Date</th>
+            <th>Montant</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            v-for="(transaction, index) in transactions"
+            :key="index"
+            :data-selector="`transaction-${index}`"
+          >
+            <td>{{ transaction.description }}</td>
+            <td class="identifier">{{ transaction.identifier }}</td>
+            <td>{{ transaction.type }}</td>
+            <td>{{ transaction.account }}</td>
+            <td>{{ transaction.date }}</td>
+            <td :class="transaction.amount > 0 ? 'amount-positive' : 'amount-negative'">
+              {{ transaction.amount > 0 ? '+' : '' }}{{ transaction.amount }}€
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

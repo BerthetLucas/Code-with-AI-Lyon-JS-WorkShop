@@ -6,9 +6,18 @@ const router = createRouter({
     {
       path: '/',
       name: 'home',
-      component: () =>
-        import('../home/infrastructure/primary/HomePage.vue'),
-    }
+      component: () => import('../home/infrastructure/primary/HomePage.vue'),
+    },
+    {
+      path: '/transactions',
+      name: 'transactions',
+      component: () => import('../transactions/infrastructure/primary/TransactionsPage.vue'),
+    },
+    {
+      path: '/profile',
+      name: 'profile',
+      component: () => import('../home/infrastructure/primary/HomePage.vue'),
+    },
   ],
 })
 
