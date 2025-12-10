@@ -1,0 +1,30 @@
+<div :class="['bank-card', `bank-card--${variant}`]">
+  <div class="bank-card__top">
+    <div class="bank-card__balance">
+      <span class="bank-card__balance-label">Balance</span>
+      <span class="bank-card__balance-amount">{{ balance }}</span>
+    </div>
+    <div class="bank-card__chip"></div>
+  </div>
+
+  <div class="bank-card__middle">
+    <div class="bank-card__holder">
+      <span class="bank-card__label">CARD HOLDER</span>
+      <span class="bank-card__value">{{ cardHolder }}</span>
+    </div>
+    <div class="bank-card__validity">
+      <span class="bank-card__label">VALID THRU</span>
+      <span class="bank-card__value">{{ validThru }}</span>
+    </div>
+  </div>
+
+  <div class="bank-card__footer">
+    <div class="bank-card__number">{{ cardNumber }}</div>
+    <div class="bank-card__logo">
+      <svg viewBox="0 0 44 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="15" cy="15" r="15" fill="rgba(255, 255, 255, 0.5)" />
+        <circle cx="29" cy="15" r="15" fill="rgba(255, 255, 255, 0.5)" />
+      </svg>
+    </div>
+  </div>
+</div>

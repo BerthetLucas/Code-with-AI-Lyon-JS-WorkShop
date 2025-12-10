@@ -1,15 +1,43 @@
 .home {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  padding: 40px;
+  background: #f5f7fa;
   min-height: 100vh;
-  padding: 20px;
 }
 
-.home-title {
-  font-size: 3rem;
-  font-weight: bold;
-  color: #333;
-  text-align: center;
-  margin: 0;
+.my-cards {
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  &__title {
+    font-family: 'Inter', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.21;
+    color: #343c6a;
+    margin: 0;
+  }
+
+  &__see-all {
+    font-family: 'Inter', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.21;
+    color: #343c6a;
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: #2d60ff;
+    }
+  }
+
+  &__list {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+  }
 }

@@ -10,7 +10,26 @@
   </div>
 
   <ul class="menu-items">
-    <li class="menu-item active">
+    <li class="menu-item">
+      <router-link to="/" class="menu-link" data-selector="nav-item-dashboard">
+        <svg class="menu-icon" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M9.02 2.84L3.63 7.04C2.73 7.74 2 9.23 2 10.36V17.77C2 20.09 3.89 21.99 6.21 21.99H18.79C21.11 21.99 23 20.09 23 17.78V10.5C23 9.29 22.19 7.74 21.2 7.05L14.02 2.72C12.62 1.74 10.37 1.79 9.02 2.84Z"
+            fill="currentColor"
+          />
+          <path
+            d="M12 17.99V14.99"
+            stroke="white"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span>Dashboard</span>
+      </router-link>
+    </li>
+
+    <li class="menu-item">
       <router-link to="/transactions" class="menu-link" data-selector="nav-item-transaction">
         <svg class="menu-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path
